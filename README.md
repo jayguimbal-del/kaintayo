@@ -39,3 +39,4 @@ Supported category values: `main`, `soup`, `snack`, `dessert`.
 - Recipe histories and methods are starter editorial content. Regional food origins and household recipes can be debated or vary; verify details with local sources and family/community contributors before presenting them as definitive.
 - Recipe photos load from remote Unsplash image URLs and require an internet connection.
 - This project is a front-end starter, not a food safety or professional culinary certification resource.
+KA!NTAYO website deployment refresh.
