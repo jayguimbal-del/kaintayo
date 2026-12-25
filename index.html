@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c2d">
+<title>KA!NTAYO — Filipino Recipes & Cooking Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="KA!NTAYO home"><span class="brand-mark">K!</span><span>KA!NTAYO<small>THE FILIPINO TABLE</small></span></a>
+  <nav class="desktop-nav"><a href="#discover" data-i18n="navExplore">Explore</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#about" data-i18n="navAbout">Our story</a></nav>
+  <div class="top-actions">
+    <label class="language-label" for="language"> <span aria-hidden="true">文</span>
+      <select id="language" aria-label="Choose language"><option value="en">English</option><option value="tl">Filipino</option><option value="es">Español</option></select>
+    </label>
+    <button class="icon-button" id="savedButton" aria-label="Show saved recipes" title="Saved recipes">♡ <span id="savedCount">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-i18n="eyebrow">A TASTE OF HOME, A STORY IN EVERY DISH</p>
+    <h1 data-i18n="heroTitle">Cook Filipino.<br><em>Share the story.</em></h1>
+    <p class="hero-sub" data-i18n="heroSub">Discover the flavors, traditions, and stories behind the food we love.</p>
+    <a class="primary-link" href="#discover" data-i18n="exploreRecipes">Explore recipes <span>↗</span></a>
+  </div>
+  <div class="hero-art">
+    <div class="hero-photo"></div>
+    <div class="hero-stamp"><span>LASANG</span><strong>PINoy</strong><span>AT KWENTO</span></div>
+    <div class="hero-note">MADE WITH<br>♡ IN THE PHILIPPINES</div>
+  </div>
+  <div class="hero-bottom"><span>01 / FILIPINO FOOD CULTURE</span><span>GOOD FOOD. GOOD STORIES.</span></div>
+</section>
+
+<section class="search-section" id="discover">
+  <div class="section-heading">
+    <p class="eyebrow" data-i18n="findDish">FIND YOUR NEXT FAVORITE</p>
+    <h2 data-i18n="discoverTitle">What are we cooking today?</h2>
+  </div>
+  <form id="searchForm" class="search-bar">
+    <span class="search-icon">⌕</span>
+    <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search a Filipino dish, ingredient, or region..." autocomplete="off">
+    <button type="submit" data-i18n="searchButton">Search recipes</button>
+  </form>
+  <div class="filter-row" id="categories">
+    <div class="filters" id="categoryFilters">
+      <button class="filter active" data-category="all" data-i18n="allDishes">All dishes</button>
+      <button class="filter" data-category="main" data-i18n="mainDishes">Main dishes</button>
+      <button class="filter" data-category="soup" data-i18n="soups">Soups</button>
+      <button class="filter" data-category="snack" data-i18n="snacks">Snacks</button>
+      <button class="filter" data-category="dessert" data-i18n="desserts">Desserts</button>
+    </div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+  <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+</section>
+
+<section class="assistant-band">
+  <div class="assistant-icon">◖</div>
+  <div class="assistant-copy"><p class="eyebrow" data-i18n="kitchenHelper">YOUR KITCHEN COMPANION</p><h2 data-i18n="assistantTitle">Your hands are busy.<br><em>Let us guide you.</em></h2><p data-i18n="assistantSub">Open any recipe and switch to cooking mode. KA!NTAYO can read each step aloud while you cook.</p></div>
+  <div class="assistant-demo"><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-i18n="voiceReady">VOICE COOKING GUIDE</span><small data-i18n="voiceNote">Uses your browser's built-in speech voice</small></div>
+</section>
+
+<section class="about-section" id="about">
+  <div><p class="eyebrow" data-i18n="aboutEyebrow">MORE THAN A RECIPE</p><h2 data-i18n="aboutTitle">Every dish has<br>a story worth sharing.</h2></div>
+  <p data-i18n="aboutText">KA!NTAYO celebrates Filipino food through recipes, pronunciation, and food history. From family kitchens to regional specialties, every plate carries a piece of our culture.</p>
+</section>
+</main>
+
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">K!</span><span>KA!NTAYO<small>THE FILIPINO TABLE</small></span></a><p data-i18n="footerText">Made for curious cooks and proud food lovers.</p><span>© <span id="year"></span> KA!NTAYO</span></footer>
+
+<div class="modal-backdrop" id="recipeModal" aria-hidden="true">
+  <article class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-image" id="modalImage"></div>
+    <div class="modal-content">
+      <div class="modal-kicker" id="modalRegion"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="pronunciation"><span>🔊</span><div><small data-i18n="sayIt">SAY IT LIKE THIS</small><strong id="modalPronunciation"></strong></div><button id="pronounceButton" class="small-outline" data-i18n="listen">Listen</button></div>
+      <div class="story-box"><p class="eyebrow" data-i18n="dishStory">THE STORY BEHIND THE DISH</p><p id="modalHistory"></p></div>
+      <div class="ingredients-head"><h3 data-i18n="ingredients">Ingredients</h3><label><span data-i18n="servings">Servings</span> <select id="servingSelect"><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option><option value="8">8</option></select></label></div>
+      <ul class="ingredient-list" id="ingredientList"></ul>
+      <div class="steps-head"><div><p class="eyebrow" data-i18n="letsCook">LET'S GET COOKING</p><h3 data-i18n="method">Method</h3></div><button id="cookingMode" class="primary-button" data-i18n="cookingMode">▶ Cooking mode</button></div>
+      <div id="stepsList" class="steps-list"></div>
+      <div class="cook-controls" id="cookControls" hidden>
+        <div class="step-progress"><span id="stepProgressText">Step 1 of 5</span><div><i id="stepProgressBar"></i></div></div>
+        <p id="currentStepText"></p>
+        <div class="control-buttons"><button id="prevStep" class="small-outline">← <span data-i18n="previous">Previous</span></button><button id="repeatStep" class="small-outline">↻ <span data-i18n="repeat">Repeat</span></button><button id="nextStep" class="primary-button"><span data-i18n="next">Next</span> →</button></div>
+        <div class="voice-controls"><button id="speakStep" class="voice-button">🔊 <span data-i18n="readStep">Read step aloud</span></button><button id="pauseVoice" class="voice-button">Ⅱ <span data-i18n="pauseVoice">Pause / Resume</span></button><label class="voice-toggle"><input id="autoVoice" type="checkbox" checked> <span data-i18n="autoRead">Auto-read steps</span></label></div>
+      </div>
+      <div class="modal-footer"><button id="saveRecipe" class="small-outline">♡ <span data-i18n="saveRecipe">Save recipe</span></button><span id="cookTime"></span></div>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
